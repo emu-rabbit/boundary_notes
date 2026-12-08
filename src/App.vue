@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue';
+import { computed, onMounted, ref, watch } from 'vue';
 import { RouterView, useRoute, useRouter } from 'vue-router';
 import { loadStoredLocaleOrNull, resolveInitialLocale, useI18n } from './app/i18n';
 import { fromLocalePathSegment, toLocalePathSegment } from './app/localeRouting';
@@ -53,7 +53,9 @@ const localizedHomeEntrances = computed(() =>
     (route) => route.id !== 'story' && route.id !== 'home',
   ),
 );
-const showAnalyticsConsent = computed(() => shouldShowAnalyticsConsent({
+const isMounted = ref(false);
+onMounted(() => { isMounted.value = true; });
+const showAnalyticsConsent = computed(() => isMounted.value && shouldShowAnalyticsConsent({
   consent: analyticsConsentState.value,
   routeName: route.name,
   source: route.query.source,

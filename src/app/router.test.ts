@@ -42,12 +42,14 @@ describe('localized entry routing', () => {
     const route = await navigate('/ja', 'home', 'zh-Hant');
     expect(route.name).toBe('home');
     expect(route.fullPath).toBe('/ja/home');
+    expect(route.redirectedFrom?.name).toBe('entry');
   });
 
   it('keeps the original first-time flow at a localized root', async () => {
     const route = await navigate('/ja', 'story', 'zh-Hant');
     expect(route.name).toBe('entry');
     expect(route.fullPath).toBe('/ja');
+    expect(route.redirectedFrom).toBeUndefined();
   });
 
   it('does not intercept an explicit intro replay for returning users', async () => {
