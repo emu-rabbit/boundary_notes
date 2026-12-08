@@ -12,10 +12,11 @@ const props = defineProps<{
 }>();
 
 const dialog = ref<HTMLDialogElement | null>(null);
-const isPending = ref(!hasRecentContentWarningConfirmation());
+const isPending = ref(true);
 const messages = computed(() => getContentWarningMessages(props.locale));
 
 onMounted(() => {
+  isPending.value = !hasRecentContentWarningConfirmation();
   if (isPending.value) dialog.value?.showModal();
 });
 

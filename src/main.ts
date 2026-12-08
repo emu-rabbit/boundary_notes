@@ -1,9 +1,10 @@
 import { createApp, createSSRApp } from 'vue';
 import { createPinia } from 'pinia';
+import { createWebHistory } from 'vue-router';
 import App from './App.vue';
 import { createAppRouter } from './app/router';
 import { getBrowserLocale, loadStoredLocaleOrNull, resolveInitialLocale } from './app/i18n';
-import { loadStoredProfileName } from './app/useProfileNameStorage';
+import { getProfileEntryRoute, loadStoredProfileName } from './app/useProfileNameStorage';
 import { installAnalyticsRouterTracking } from './features/analytics/analytics';
 import { useSecretFileStore } from './features/secret-file/application/useSecretFileStore';
 import './styles.css';
@@ -33,23 +34,25 @@ const initialLocale = resolveInitialLocale(
   false,
   browserLocaleAtBootstrap,
 );
-const router = createAppRouter(
-  import.meta.env.BASE_URL,
-  initialProfileName ? 'home' : 'story',
-  initialLocale,
-);
-const shouldHydrate = document.querySelector('#app')?.hasAttribute('data-prerendered') ?? false;
-const app = shouldHydrate
-  ? createSSRApp(App, { initialProfileName })
-  : createApp(App, { initialProfileName });
-const pinia = createPinia();
+const basePath = import.meta.env.BASE_URL;
+const history = createWebHistory(basePath);
+const router = createAppRouter(basePath, getProfileEntryRoute(initialProfileName), initialLocale, history);
 
-app.use(pinia);
-app.use(router);
-useSecretFileStore(pinia).refresh();
-void router.isReady().then(() => {
+void router.replace(history.location).then(() => {
+  const appRoot = document.querySelector('#app');
+  if (!appRoot) return;
+
+  // A redirect can select a different view than the one in the prerendered HTML.
+  const shouldHydrate = appRoot.hasAttribute('data-prerendered') && !router.currentRoute.value.redirectedFrom;
+  const app = shouldHydrate
+    ? createSSRApp(App, { initialProfileName })
+    : createApp(App, { initialProfileName });
+  const pinia = createPinia();
+  app.use(pinia);
+  app.use(router);
+  useSecretFileStore(pinia).refresh();
   installAnalyticsRouterTracking(router);
-  app.mount('#app');
+  app.mount(appRoot);
 });
 
 window.addEventListener('vite:preloadError', () => {
