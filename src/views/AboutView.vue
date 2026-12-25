@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue';
-import { useRouter } from 'vue-router';
+import { RouterLink, useRouter } from 'vue-router';
 import { useAppShell } from '../app/useAppShell';
 import { getLocalizedRouteLocation } from '../app/routes';
 import { aboutRabbitUrl } from '../features/story/rabbitAssets';
@@ -10,7 +10,6 @@ const router = useRouter();
 
 const termsHref = computed(() => router.resolve(getLocalizedRouteLocation('terms', locale.value)).href);
 const privacyHref = computed(() => router.resolve(getLocalizedRouteLocation('privacy', locale.value)).href);
-const versionHistoryHref = computed(() => router.resolve(getLocalizedRouteLocation('versionHistory', locale.value)).href);
 </script>
 
 <template>
@@ -66,15 +65,15 @@ const versionHistoryHref = computed(() => router.resolve(getLocalizedRouteLocati
             <a :href="privacyHref" target="_blank" rel="noopener noreferrer">
               <span>{{ messages.about.privacyPolicy }}</span><span aria-hidden="true">↗</span>
             </a>
-            <a :href="versionHistoryHref">
-              <span>{{ messages.about.versionHistory }}</span><span aria-hidden="true">→</span>
-            </a>
           </div>
         </section>
 
         <section class="about-utility-card about-support-card">
           <h2>{{ messages.about.supportTitle }}</h2>
           <div class="about-support-actions">
+            <RouterLink :to="getLocalizedRouteLocation('faq', locale)">
+              {{ messages.faq.title }} <span aria-hidden="true">→</span>
+            </RouterLink>
             <a href="https://github.com/emu-rabbit/boundary_notes/issues/new" target="_blank" rel="noopener noreferrer">
               {{ messages.about.githubSupport }} <span aria-hidden="true">↗</span>
             </a>

@@ -23,14 +23,13 @@ export const zhHansMessages: LocaleMessages = {
     contentWarning: '本网页内容可能提及性、身体、权力交换与高风险互动项目。你可以依自己的状态决定要不要使用，也可以随时停下来。',
     doesItems: ['陪你整理经验、兴趣与界限', '帮助你看见自己的变化', '提供一个较容易开始的对话入口'],
     doesNotItems: ['不替任何人作出同意', '不为你配对或推荐项目', '不把你分类成固定的角色'],
-    doesNotTitle: `${secretKeeperName}不会做的事`, doesTitle: `${secretKeeperName}陪你做的事`, emailSupport: `写信给${secretKeeperName}`, githubSupport: '前往 GitHub 报告问题', legalTitle: '本网站的条款与一路上的痕迹',
+    doesNotTitle: `${secretKeeperName}不会做的事`, doesTitle: `${secretKeeperName}陪你做的事`, emailSupport: `写信给${secretKeeperName}`, githubSupport: '前往 GitHub 报告问题', legalTitle: '本网站的条款与政策',
     missionBody: `${secretKeeperName}会陪你整理经验、兴趣与界限，在理解自己的路上可以不那么孤单。只要你想要，这也是一张可以传给某人、让他认识你的邀请函。也请注意，秘密档案只能协助界限沟通，不能代替每一次当下、知情且自愿的同意。`, missionTitle: '让界限和喜好更清楚地展现',
     principles: [{ title: '由你决定', body: '没有正确答案，也不会替你贴上标签。' }, { title: '同意在当下', body: '档案只能支持沟通，不能代替每一次确认。' }, { title: '分享要谨慎', body: '链接可能含有敏感内容，只交给你信任的人。' }],
     privacyPolicy: '隐私权政策', rabbitRoleBody: `${secretKeeperName}不会催促，也不替任何人作决定。它的任务，是守在一旁，陪你把感受与界限整理成能被理解的话。`, rabbitRoleTitle: `${secretKeeperName}的任务`,
     replayStory: '重播前导剧情',
     supportTitle: '需要帮助吗？可以在这里联系我。', termsOfUse: '使用条款',
     title: '关于这只兔子',
-    versionHistory: '版本历史',
   },
   assets: {
     aboutRabbitAlt: `白色${secretKeeperName}坐在打开的秘密档案旁，安静陪伴使用者整理界限。`,
@@ -44,6 +43,37 @@ export const zhHansMessages: LocaleMessages = {
     backHome: '回主页',
     planned: '规划中',
     skipStory: '跳过',
+  },
+  faq: {
+    backToAbout: '回到关于这只兔子',
+    title: '常见问题',
+    entries: [
+      {
+        question: '我可以修改上传后的文件吗？',
+        answer: '不可以。网站没有登录系统，上传后的文件只能查看。如需修改，你可以编辑本地文件后重新上传。重新上传会生成新的分享链接，分享图片也需要重新生成。',
+      },
+      {
+        question: '本地文件存在哪里？',
+        answer: '本地文件保存在浏览器中，不会自动在不同浏览器之间同步。',
+      },
+      {
+        question: '怎样把手机上的文件转到电脑上继续作答？',
+        answer: '在手机上打开「本地文件」，找到要转移的文件并点击「下载文件」图标，即可获得加密文件。把文件传到电脑后，在「本地文件」中点击「导入文件」，选择刚刚下载的文件。导入后，回到本地文件列表点击「编辑文件」即可继续作答。',
+      },
+      {
+        question: '在哪里编辑各分类的具体项目？',
+        answer: '文件有查看和编辑两种模式。查看模式只能阅读，要修改各分类的具体项目，请进入编辑模式。如果找不到编辑页面，请从主页进入「查看旧文件」，在「本地文件」中找到该文件并点击「编辑文件」。',
+      },
+      {
+        question: '在哪里下载分享图片？',
+        answer: '在查看模式的总览页右上角有一个分享按钮。点击后，可以在「图片分享」下载分享图片。',
+      },
+      {
+        question: '这个项目是开源的吗？采用什么许可证？',
+        answer: '本项目的代码和已发布的题库采用 MIT 许可证。题库之外的网站文案和项目图像如无单独许可，再利用须另行取得授权。',
+        noticeLinkLabel: '阅读完整许可声明',
+      },
+    ],
   },
   home: {
     copy: '今天也可以慢慢来，可以创建新档案，也可以接着旧档案继续。噢，你也想看看自己的变化，或把这一部分的你分享给别人吗？',
@@ -99,6 +129,10 @@ export const zhHansMessages: LocaleMessages = {
     about: {
       label: '关于',
       summary: '了解这个项目如何陪你整理界线与沟通起点。',
+    },
+    faq: {
+      label: '常见问题',
+      summary: '了解如何保存、转移、编辑和分享文件。',
     },
     versionHistory: {
       label: '版本历史',

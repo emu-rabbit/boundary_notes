@@ -27,7 +27,7 @@ export const zhHantMessages: LocaleMessages = {
     doesTitle: `${secretKeeperName}陪你做的事`,
     emailSupport: `寄信給${secretKeeperName}`,
     githubSupport: '前往 GitHub 回報問題',
-    legalTitle: '本網站的條款與一路上的痕跡',
+    legalTitle: '本網站的條款與政策',
     missionBody: `${secretKeeperName}會陪你整理經驗、興趣與界線，在理解自己的路上可以不那麼孤單。只要你想要，這也是一張可以傳給某人、讓他認識你的一張邀請函。也請注意祕密檔案只能協助界線溝通，不能代替每一次當下、知情且自願的同意。`,
     missionTitle: '讓界線和喜好更清楚的展現',
     principles: [
@@ -42,7 +42,6 @@ export const zhHantMessages: LocaleMessages = {
     supportTitle: '需要幫忙嗎？這裡可以聯繫我。',
     termsOfUse: '使用條款',
     title: '關於這隻兔子',
-    versionHistory: '版本歷史',
   },
   assets: {
     aboutRabbitAlt: `白色${secretKeeperName}坐在打開的祕密檔案旁，安靜陪伴使用者整理界線。`,
@@ -56,6 +55,37 @@ export const zhHantMessages: LocaleMessages = {
     backHome: '回主頁',
     planned: '規劃中',
     skipStory: '跳過',
+  },
+  faq: {
+    backToAbout: '回到關於這隻兔子',
+    title: '常見問題',
+    entries: [
+      {
+        question: '我可以修改我上傳後的檔案嗎？',
+        answer: '不可以，由於沒有登入系統，上傳後的檔案僅供檢視。如果需要，你可以編輯本地的檔案後再次上傳，但請記得會產生新的分享連結，分享圖片也需要重新產生。',
+      },
+      {
+        question: '本地的檔案儲存在哪裡？',
+        answer: '本地的檔案儲存在瀏覽器中，且不會自動跨瀏覽器分享。',
+      },
+      {
+        question: '我要怎麼把手機的檔案轉移到電腦上繼續作答？',
+        answer: '在手機上開啟「本地檔案」，找到要轉移的檔案並點擊「下載檔案」圖示，就會取得加密過的檔案。傳送到電腦後，在「本地檔案」點擊「匯入檔案」並選擇剛才下載的檔案。匯入後，回到本地檔案列表點擊「編輯檔案」即可繼續作答。',
+      },
+      {
+        question: '我找不到編輯各分類細項的入口？',
+        answer: '檔案有檢視和編輯兩種模式。檢視模式僅供閱讀，如要編輯各分類細項，請使用編輯模式。如果找不到編輯頁，請從主頁進入「查看舊檔案」，在「本地檔案」中找到該檔案，再點擊「編輯檔案」。',
+      },
+      {
+        question: '我找不到分享圖案的地方',
+        answer: '在檢視模式的總覽頁右上方，有個分享小按鈕。點開後，可以在「圖片分享」下載分享圖片。',
+      },
+      {
+        question: '這個專案是開源的嗎？是什麼授權？',
+        answer: '本專案的程式碼與已發布的題庫採 MIT 授權。題庫以外的網站用字和專案圖像如無另行授權，再利用須另行取得許可。',
+        noticeLinkLabel: '閱讀完整授權聲明',
+      },
+    ],
   },
   home: {
     copy: '今天也可以慢慢來，可以創建新的檔案，也可以從舊的檔案繼續作答。噢，還是你打算查看自己的變化，或是分享給別人這一部分的你呢？',
@@ -111,6 +141,10 @@ export const zhHantMessages: LocaleMessages = {
     about: {
       label: '關於',
       summary: '了解這個專案如何陪你整理界線與溝通起點。',
+    },
+    faq: {
+      label: '常見問題',
+      summary: '了解如何儲存、移轉、編輯與分享檔案。',
     },
     versionHistory: {
       label: '版本歷史',
