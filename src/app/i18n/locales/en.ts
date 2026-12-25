@@ -23,14 +23,13 @@ export const enMessages: LocaleMessages = {
     contentWarning: 'This website may include content about sexuality, bodies, power exchange, and higher-risk interactions. You can decide whether to use it based on how you feel, and you can stop at any time.',
     doesItems: ['Organize experience, interest, and boundaries', 'Notice how you change over time', 'Make a conversation easier to begin'],
     doesNotItems: ['Consent on anyone’s behalf', 'Match people or recommend activities', 'Assign you a fixed role'],
-    doesNotTitle: `What the ${secretKeeperName} does not do`, doesTitle: `What the ${secretKeeperName} helps with`, emailSupport: `Email the ${secretKeeperName}`, githubSupport: 'Report an issue on GitHub', legalTitle: 'This website’s terms and the traces left along the way',
+    doesNotTitle: `What the ${secretKeeperName} does not do`, doesTitle: `What the ${secretKeeperName} helps with`, emailSupport: `Email the ${secretKeeperName}`, githubSupport: 'Report an issue on GitHub', legalTitle: 'Site Terms and Policies',
     missionBody: `The ${secretKeeperName} will stay with you as you sort through your experiences, interests, and boundaries, so the path to understanding yourself can feel a little less lonely. If you want, this can also be an invitation you send to someone to let them get to know you. Please remember that a secret file only supports boundary communication; informed consent still needs a present, voluntary check-in every time.`, missionTitle: 'Let your boundaries and likes show more clearly',
     principles: [{ title: 'You decide', body: 'There are no right answers and no fixed labels.' }, { title: 'Consent is in the moment', body: 'A file supports conversation; it never replaces a check-in.' }, { title: 'Share with care', body: 'A link may be sensitive. Give it only to someone you trust.' }],
     privacyPolicy: 'Privacy Policy', rabbitRoleBody: `The ${secretKeeperName} will not rush you or decide for anyone. Its job is to stay nearby and help turn feelings and boundaries into words another person can understand.`, rabbitRoleTitle: `The ${secretKeeperName}’s role`,
     replayStory: 'Replay intro',
     supportTitle: 'Need help? You can reach me here.', termsOfUse: 'Terms of Use',
     title: 'About This Bunny',
-    versionHistory: 'Version history',
   },
   assets: {
     aboutRabbitAlt: `The white ${secretKeeperName} sits beside an open secret file, quietly helping someone organize their boundaries.`,
@@ -44,6 +43,37 @@ export const enMessages: LocaleMessages = {
     backHome: 'Home',
     planned: 'Planned',
     skipStory: 'Skip',
+  },
+  faq: {
+    backToAbout: 'Back to About This Bunny',
+    title: 'Frequently Asked Questions',
+    entries: [
+      {
+        question: 'Can I edit a file after uploading it?',
+        answer: 'Uploaded files are read-only because there’s no sign-in system. To make changes, edit your local file and upload it again. You’ll get a new share link and will need to generate the share image again.',
+      },
+      {
+        question: 'Where are my local files stored?',
+        answer: 'Local files are saved in your browser. They don’t sync automatically across browsers.',
+      },
+      {
+        question: 'How do I move a file from my phone to my computer and keep answering?',
+        answer: 'On your phone, open “Local files” and tap the download icon on the file you want to move. This saves an encrypted copy. Send it to your computer, then open “Local files,” select “Import file,” and choose the copy you downloaded. After importing, return to the local file list and select “Edit file” to continue.',
+      },
+      {
+        question: 'Where can I edit the individual items in each category?',
+        answer: 'Files have a view mode and an edit mode. Use edit mode to change individual items. If you can’t find the edit page, open “Old Files” from Home, find your file under “Local files,” and select “Edit file.”',
+      },
+      {
+        question: 'Where can I download an image to share?',
+        answer: 'In view mode, select the small share button in the upper-right corner of the file overview. You can download the image under “Share as an image.”',
+      },
+      {
+        question: 'Is this project open source? What license does it use?',
+        answer: 'The source code and published question bank are available under the MIT License. Website copy outside the question bank and project artwork require separate permission for reuse unless otherwise licensed.',
+        noticeLinkLabel: 'Read the full licensing notice',
+      },
+    ],
   },
   home: {
     copy: 'Take your time today. You can create a new file, continue from an old one, look at what has changed, or share this part of you with someone.',
@@ -99,6 +129,10 @@ export const enMessages: LocaleMessages = {
     about: {
       label: 'About',
       summary: 'See how this project helps gather boundaries and conversation starters.',
+    },
+    faq: {
+      label: 'Frequently Asked Questions',
+      summary: 'Learn how to save, transfer, edit, and share your files.',
     },
     versionHistory: {
       label: 'Version History',

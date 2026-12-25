@@ -102,7 +102,6 @@ export type LocaleMessages = {
     supportTitle: string;
     termsOfUse: string;
     title: string;
-    versionHistory: string;
   };
   assets: {
     aboutRabbitAlt: string;
@@ -116,6 +115,15 @@ export type LocaleMessages = {
     backHome: string;
     planned: string;
     skipStory: string;
+  };
+  faq: {
+    backToAbout: string;
+    title: string;
+    entries: Array<{
+      question: string;
+      answer: string;
+      noticeLinkLabel?: string;
+    }>;
   };
   home: {
     copy: string;

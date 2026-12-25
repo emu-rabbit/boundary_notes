@@ -11,6 +11,7 @@ export const appRouteIds = [
   'files',
   'timeMachine',
   'about',
+  'faq',
   'versionHistory',
   'settings',
   'terms',
@@ -76,6 +77,12 @@ export const appRoutes = [
     path: '/about',
     state: 'ready',
     component: () => import('../views/AboutView.vue'),
+  },
+  {
+    id: 'faq',
+    path: '/faq',
+    state: 'ready',
+    component: () => import('../views/FaqView.vue'),
   },
   {
     id: 'versionHistory',
